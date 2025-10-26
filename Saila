@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f9f7fe 0%, #e3f2fd 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* COVER SECTION */
+        .cover {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .cover h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        .cover p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 1s forwards;
+        }
+
+        .btn-buka {
+            padding: 15px 40px;
+            background: #e8b4b8;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.5s forwards;
+        }
+
+        .btn-buka:hover {
+            background: #d4a5a9;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* COUNTDOWN */
+        .countdown {
+            background: white;
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+
+        .countdown h2 {
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 2rem;
+            color: #e8b4b8;
+        }
+
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            background: linear-gradient(135deg, #e8b4b8, #d4a5a9);
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 100px;
+            color: white;
+            box-shadow: 0 5px 15px rgba(232, 180, 184, 0.3);
+        }
+
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* COUPLE SECTION */
+        .couple {
+            padding: 80px 20px;
+            text-align: center;
+            background: #f8f9fa;
+        }
+
+        .couple h2 {
+            font-family: 'Playfair Display', serif;
+            color: #e8b4b8;
+            margin-bottom: 3rem;
+            font-size: 2.5rem;
+        }
+
+        .couple-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+
+        .bride, .groom {
+            flex: 1;
+            min-width: 250px;
+            max-width: 300px;
+        }
+
+        .avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e8b4b8, #d4a5a9);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* EVENT DETAILS */
+        .event {
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .event-card {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .event-icon {
+            font-size: 3rem;
+            color: #e8b4b8;
+            margin-bottom: 20px;
+        }
+
+        /* GUESTBOOK */
+        .guestbook {
+            padding: 80px 20px;
+            background: #f8f9fa;
+        }
+
+        .guestbook-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #e8b4b8;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #e8b4b8, #d4a5a9);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(232, 180, 184, 0.4);
+        }
+
+        /* MESSAGES */
+        .messages {
+            max-width: 800px;
+            margin: 40px auto 0;
+        }
+
+        .message-item {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid #e8b4b8;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .cover h1 {
+                font-size: 2.5rem;
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: 15px;
+            }
+            
+            .countdown-number {
+                font-size: 2rem;
+            }
+            
+            .couple-container {
+                gap: 30px;
+            }
+            
+            .avatar {
+                width: 150px;
+                height: 150px;
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- COVER SECTION -->
+    <section class="cover" id="cover">
+        <h1>Saila & Rizky</h1>
+        <p>Kami akan melangsungkan pernikahan</p>
+        <button class="btn-buka" onclick="bukaUndangan()">Buka Undangan</button>
+    </section>
+
+    <!-- MAIN CONTENT (akan ditampilkan setelah buka undangan) -->
+    <div id="mainContent" style="display: none;">
+        
+        <!-- COUNTDOWN SECTION -->
+        <section class="countdown fade-in">
+            <h2>Menuju Hari Bahagia</h2>
+            <div class="countdown-container">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">00</span>
+                    <span class="countdown-label">Hari</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">00</span>
+                    <span class="countdown-label">Jam</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">00</span>
+                    <span class="countdown-label">Menit</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">00</span>
+                    <span class="countdown-label">Detik</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- COUPLE SECTION -->
+        <section class="couple fade-in">
+            <h2>Mempelai</h2>
+            <div class="couple-container">
+                <div class="bride">
+                    <div class="avatar">
+                        <i class="fas fa-female"></i>
+                    </div>
+                    <h3>Sarah Putri</h3>
+                    <p>Putri dari Bapak Budi & Ibu Sari</p>
+                </div>
+                <div class="groom">
+                    <div class="avatar">
+                        <i class="fas fa-male"></i>
+                    </div>
+                    <h3>Michael Wijaya</h3>
+                    <p>Putra dari Bapak Hendra & Ibu Lisa</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENT DETAILS -->
+        <section class="event fade-in">
+            <div class="event-card">
+                <div class="event-icon">
+                    <i class="fas fa-mosque"></i>
+                </div>
+                <h3>Akad Nikah</h3>
+                <p>Sabtu, 25 Oktober 2025</p>
+                <p>08:00 - 10:00 WIB</p>
+                <p>Masjid Agung Al-Azhar</p>
+                <p>Jl. Sisingamangaraja No. 1, Jakarta</p>
+            </div>
+            
+            <div class="event-card">
+                <div class="event-icon">
+                    <i class="fas fa-glass-cheers"></i>
+                </div>
+                <h3>Resepsi</h3>
+                <p>Sabtu, 25 Oktober 2025</p>
+                <p>11:00 - 14:00 WIB</p>
+                <p>Ballroom Hotel Grand Indonesia</p>
+                <p>Jl. MH Thamrin No. 1, Jakarta</p>
+            </div>
+        </section>
+
+        <!-- GUESTBOOK SECTION -->
+        <section class="guestbook fade-in">
+            <h2 style="text-align: center; font-family: 'Playfair Display', serif; color: #e8b4b8; margin-bottom: 2rem;">Buku Tamu</h2>
+            <div class="guestbook-form">
+                <form id="guestForm">
+                    <div class="form-group">
+                        <label for="name">Nama Lengkap</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="attendance">Konfirmasi Kehadiran</label>
+                        <select id="attendance" name="attendance" required>
+                            <option value="">Pilih kehadiran</option>
+                            <option value="hadir">Akan Hadir</option>
+                            <option value="tidak-hadir">Tidak Dapat Hadir</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Ucapan & Doa</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Tulis ucapan dan doa untuk kami..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Kirim Ucapan</button>
+                </form>
+            </div>
+            
+            <div class="messages" id="messagesContainer">
+                <!-- Messages will appear here -->
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Fitur Buka Undangan
+        function bukaUndangan() {
+            document.getElementById('cover').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            
+            // Trigger animations
+            setTimeout(() => {
+                document.querySelectorAll('.fade-in').forEach(el => {
+                    el.classList.add('visible');
+                });
+            }, 100);
+            
+            // Play background music (optional)
+            // const music = new Audio('path/to/your/music.mp3');
+            // music.loop = true;
+            // music.play();
+        }
+
+        // Countdown Timer
+        function updateCountdown() {
+            const weddingDate = new Date('2024-06-15T08:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Guestbook Functionality
+        document.getElementById('guestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const attendance = document.getElementById('attendance').value;
+            const message = document.getElementById('message').value;
+            
+            // Save to localStorage (in real app, you'd send to server)
+            const guestData = {
+                name: name,
+                attendance: attendance,
+                message: message,
+                timestamp: new Date().toLocaleString()
+            };
+            
+            saveMessage(guestData);
+            displayMessage(guestData);
+            
+            // Reset form
+            this.reset();
+            
+            alert('Terima kasih atas ucapan dan doanya! ❤️');
+        });
+
+        function saveMessage(message) {
+            let messages = JSON.parse(localStorage.getItem('weddingMessages')) || [];
+            messages.unshift(message);
+            localStorage.setItem('weddingMessages', JSON.stringify(messages));
+        }
+
+        function loadMessages() {
+            const messages = JSON.parse(localStorage.getItem('weddingMessages')) || [];
+            const container = document.getElementById('messagesContainer');
+            
+            container.innerHTML = '';
+            
+            messages.forEach(msg => {
+                displayMessage(msg);
+            });
+        }
+
+        function displayMessage(msg) {
+            const container = document.getElementById('messagesContainer');
+            const messageElement = document.createElement('div');
+            messageElement.className = 'message-item';
+            messageElement.innerHTML = `
+                <strong>${msg.name}</strong>
+                <span style="float: right; color: #666; font-size: 0.9em;">${msg.timestamp}</span>
+                <p style="margin: 10px 0 0 0; color: #555;">${msg.message}</p>
+            `;
+            container.appendChild(messageElement);
+        }
+
+        // Scroll Animations
+        function checkScroll() {
+            document.querySelectorAll('.fade-in').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        // Initialize
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        loadMessages();
+        window.addEventListener('scroll', checkScroll);
+        checkScroll();
+
+        // Auto open invitation after 3 seconds (optional)
+        // setTimeout(bukaUndangan, 3000);
+    </script>
+</body>
+</html>
